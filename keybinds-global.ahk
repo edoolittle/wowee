@@ -2,6 +2,50 @@
 ;; Local Functions
 ;; ---------------
 
+
+; Counts words in a given string
+count_words(str) {
+    str := Trim(str, " `t`n`r")  ; Remove leading/trailing whitespace
+    if (str = "")
+        return 0
+
+    ; Replace all whitespace sequences with a single space
+    str := RegExReplace(str, "\s+", " ")
+
+    ; Split by space and count
+    words := StrSplit(str, " ")
+    return words.Length
+}
+
+count_words_in_selection() {
+    ; Save existing clipboard
+    oldClip := A_Clipboard
+
+    ; Try to copy selected text
+    A_Clipboard := ""
+    Send "^c"
+    ClipWait 0.25
+
+    text := Trim(A_Clipboard)
+
+    ; Restore clipboard immediately
+    A_Clipboard := oldClip
+
+    if !text {
+        ; No new content — prompt user
+        ib := InputBox("Enter text to count words:", "Word Counter")
+        if (ib.Result = "Cancel" || ib.Value = "")
+            return
+        text := ib.Value
+    }
+
+    ; Count words
+    wordCount := count_words(text)
+
+    ; Show result with info icon (64)
+    MsgBox("The text contains " wordCount " word(s).", "Word Count", 64)
+}
+
 ;; Create a shortcut to the directory dir, placed in dir ... this may seem useless
 ;; but is actually very handy for opening a local File Explorer window when viewing
 ;; a OneDrive folder on the web.  As the local path may be computer dependent,
@@ -325,6 +369,7 @@ CapsLock & LShift::open_outlook_inbox()
 CapsLock & RShift::SetCapsLockState !GetKeyState("CapsLock", "T")
 CapsLock & Tab::open_todoist_quickadd()
 CapsLock & Up::send_clipboard_to_mac()
+CapsLock & #::count_words_in_selection()
 CapsLock & $::open_gnucash()
 CapsLock & ?::open_search()
 

@@ -2,6 +2,7 @@
 ;; Local Functions
 ;; ---------------
 
+help := ""
 
 ; Counts words in a given string
 count_words(str) {
@@ -102,6 +103,13 @@ open_emacs() {
 
 open_gnome_terminal() {
     Run('bash -c "gnome-terminal --working-directory=$HOME"', , "Hide")
+}
+
+open_help() {
+    myGui := Gui()
+    myGui.SetFont("s12")
+    myGui.Add("Text", "w500", help)
+    myGui.Show()
 }
 
 open_most_recent(pattern) {
@@ -365,34 +373,62 @@ SetCapsLockState("AlwaysOff")
 
 CapsLock::return
 CapsLock & Down::send_clipboard_to_monolith()
+help := help . "CapsL+Down — Clipboard to Monolith`n"
 CapsLock & LShift::open_outlook_inbox()
+help := help . "CapsL+LShift — Open Outlook inbox`n"
 CapsLock & RShift::SetCapsLockState !GetKeyState("CapsLock", "T")
+help := help . "CapsL+RShift — CapsLock`n"
 CapsLock & Tab::open_todoist_quickadd()
+help := help . "CapsL+Tab — Open Todoist quickadd`n"
 CapsLock & Up::send_clipboard_to_mac()
+help := help . "CapsL+Up — Clipboard to Mac`n"
 CapsLock & #::count_words_in_selection()
+help := help . "CapsL+# — Count words in selection`n"
 CapsLock & $::open_gnucash()
-CapsLock & ?::open_search()
+help := help . "CapsL+$ — Open Gnucash`n"
+CapsLock & ?::open_help()
+help := help . "CapsL+? — Show this help`n"
 
 Capslock & a::open_outlook_calendar()
+help := help . "CapsL+a — Open Outlook calendar`n"
 Capslock & b::open_budget()
+help := help . "CapsL+b— Open budget`n"
 CapsLock & c::open_outlook_contacts()
+help := help . "CapsL+c — Open Outlook contacts`n"
 Capslock & d::open_outlook_drafts()
+help := help . "CapsL+d — Open Outlook drafts`n"
 Capslock & e::open_create_expense_claim()
-Capslock & g::open_gnome_terminal()
-Capslock & i::open_outlook_inbox()
+help := help . "CapsL+e — Create expense claim`n"
+Capslock & g::open_search()
+help := help . "CapsL+g — Open [google] search`n"
+Capslock & i::open_gnome_terminal()
+help := help . "CapsL+i — Open Gnome terminal`n"
 CapsLock & j::workspace_prev()
+help := help . "CapsL+j — Previous workspace`n"
 CapsLock & k::workspace_next()
-CapsLock & l::open_list()
+help := help . "CapsL+k — Next workspace`n"
+;CapsLock & l::open_list()
+;help := help . "CapsL+l — Open list`n"
 CapsLock & m::open_emacs()
+help := help . "CapsL+m — Open Emacs`n"
 CapsLock & n::open_browser()
+help := help . "CapsL+n — Open browser`n"
 CapsLock & p::open_copilot()
+help := help . "CapsL+p — Open copilot (personal)`n"
 CapsLock & q::window_quit()
+help := help . "CapsL+q — Quit window`n"
 CapsLock & r::open_research_project()
+help := help . "CapsL+r — Open research project`n"
 CapsLock & s::open_outlook_sent()
+help := help . "CapsL+s — Open sent mail`n"
 CapsLock & t::open_todoist()
+help := help . "CapsL+t — Open Todoist`n"
 CapsLock & w::open_copilot_work()
-CapsLock & z::open_zotero()
-
+help := help . "CapsL+w — Open Copilot (work)`n"
 #HotIf WinActive('ahk_class CabinetWClass')
 CapsLock & x::create_self_lnk_in_dir(explorerGetPath())
+help := help . "CapsL+x — Create self link in directory`n"
 #HotIf
+CapsLock & z::open_zotero()
+help := help . "CapsL+z — Open Zotero`n"
+

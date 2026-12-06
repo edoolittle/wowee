@@ -1,4 +1,4 @@
-﻿;; -*- mode: text; coding: utf-8 -*-
+;; -*- mode: ahk; coding: utf-8 -*-
 ;;
 ;;              CONVERTED TO AUTOHOTKEY v2.0
 ;; 
@@ -57,6 +57,7 @@ Suspend(true)
 
 #SuspendExempt True
 !^+u::Suspend(-1)
+;;CapsLock & \::Suspend(-1) ;; this doesn't work ... just toggles Caps Lock?
 #SuspendExempt False
 
 ;; ========= TABLE OF SYMBOLS ========================================
